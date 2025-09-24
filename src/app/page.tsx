@@ -1,5 +1,6 @@
 import Header from "@/components/layout/header";
 import ContentAnalyzer from "@/components/trust-navigator/content-analyzer";
+import HowItWorks from "@/components/trust-navigator/how-it-works";
 
 export default function Home() {
   return (
@@ -7,6 +8,7 @@ export default function Home() {
       <Header />
       <main className="flex flex-1 flex-col items-center justify-start p-4 pt-12 md:pt-20">
         <ContentAnalyzer />
+        <HowItWorks />
       </main>
     </div>
   );
