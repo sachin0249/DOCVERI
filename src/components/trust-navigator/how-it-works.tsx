@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Search, ShieldCheck, Bot, BarChart3 } from "lucide-react";
+import { Search, ShieldCheck, Bot, Globe } from "lucide-react";
 
 export const steps = [
   {
@@ -10,9 +10,9 @@ export const steps = [
   },
   {
     icon: <ShieldCheck className="h-8 w-8 text-primary" />,
-    title: "2. Blacklist & Web Scan",
+    title: "2. Blacklist & Live Web Scan",
     description:
-      "The system first checks the content against a curated blacklist of known malicious domains and keywords. Simultaneously, it scours the web for any relevant context, reports, or discussions related to your query.",
+      "The system first checks against a curated blacklist. Simultaneously, it performs a live web search to gather real-time context, reports, or discussions related to your query.",
   },
   {
     icon: <Bot className="h-8 w-8 text-primary" />,
@@ -21,7 +21,7 @@ export const steps = [
       "The submitted content, along with the results from the blacklist and web scans, is passed to our advanced AI model. The AI performs a deep analysis, looking for red flags, suspicious patterns, and platform-specific risks.",
   },
   {
-    icon: <BarChart3 className="h-8 w-8 text-primary" />,
+    icon: <Globe className="h-8 w-8 text-primary" />,
     title: "4. Comprehensive Report",
     description:
       "You receive a detailed report including a trust score, a clear safety verdict (Safe or Potential Risk), and a concise summary of the findings, empowering you to make an informed decision.",
