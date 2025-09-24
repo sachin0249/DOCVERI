@@ -8,7 +8,9 @@ import { checkBlacklist } from '@/lib/blacklist';
 
 const formSchema = z.object({
   content: z.string().min(1, 'Content cannot be empty.').max(5000, 'Content must be at most 5000 characters long.'),
-  contentType: z.string(),
+  // contentType is no longer used for logic, but we keep it in the schema 
+  // as it's still part of the form submission.
+  contentType: z.string(), 
 });
 
 export type AnalysisState = {
@@ -25,8 +27,7 @@ const detectSocialPlatform = (content: string): string | null => {
     if (lowerContent.includes('instagram.com')) return 'Instagram';
     if (lowerContent.includes('linkedin.com')) return 'LinkedIn';
     if (lowerContent.includes('tiktok.com')) return 'TikTok';
-    // Removed the faulty assumption that @-handles are always Twitter.
-    // The AI will handle the ambiguity if no URL is provided.
+    // The AI will handle ambiguity if no URL is provided.
     return null;
 }
 
@@ -44,21 +45,15 @@ export async function analyzeContentAction(
       return { error: validatedFields.error.errors.map((e) => e.message).join(', ') };
     }
     
-    const { content, contentType } = validatedFields.data;
+    const { content } = validatedFields.data;
 
     const isBlacklisted = checkBlacklist(content);
     
-    let combinedContent = `Analyze the following content for safety and trustworthiness:\n\n---\n\n${content}\n\n---\n`;
-    let platform: string | null = null;
-
-    if (contentType === 'social') {
-        platform = detectSocialPlatform(content);
-        if (platform) {
-            combinedContent = `The user has submitted a social media profile from or related to ${platform}. Please perform a deep study on the following handle/URL: ${content}\n`;
-        } else {
-            combinedContent = `The user has submitted the following social media profile. The platform is not specified, so analyze it as a general handle: ${content}\n`;
-        }
-    }
+    let combinedContent = `Task: Analyze the following content for safety and trustworthiness.\n\nContent to analyze:\n---\n${content}\n---\n`;
+    
+    // The AI is now primarily responsible for identifying the content type.
+    // We can still detect a platform to pass as a hint.
+    const platform = detectSocialPlatform(content);
 
     if (isBlacklisted) {
       combinedContent += '\nBlacklist Check Result: The content matched an entry on our blacklist. This is a strong negative signal.\n';
@@ -76,7 +71,7 @@ export async function analyzeContentAction(
 
     const analysisResult = await analyzeContentFromPrompt({
       content: combinedContent,
-      platform,
+      platform: platform, // Pass detected platform as a hint
     });
     
     return { 
