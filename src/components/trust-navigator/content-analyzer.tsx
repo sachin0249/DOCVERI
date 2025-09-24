@@ -1,33 +1,22 @@
 
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useActionState } from "react";
 import { useToast } from "@/hooks/use-toast";
-import { analyzeContentAction, type AnalysisState, type AnalysisStep } from "@/app/actions";
+import { analyzeContentAction, type AnalysisState } from "@/app/actions";
 import ContentForm from "@/components/trust-navigator/content-form";
 import AnalysisResult from "@/components/trust-navigator/analysis-result";
 import { Card, CardContent } from "@/components/ui/card";
 import { LogoIcon } from "../icons";
 import { Shield, ShieldAlert } from "lucide-react";
-import AnalysisStatus from "./analysis-status";
-import { readStreamableValue } from 'ai/rsc';
 
-const initialState: AnalysisState = {
-  steps: []
-};
+const initialState: AnalysisState = {};
 
 export default function ContentAnalyzer() {
   const [state, formAction, isPending] = useActionState(analyzeContentAction, initialState);
   const { toast } = useToast();
-  const [localState, setLocalState] = useState<AnalysisState>(initialState);
   const formRef = useRef<HTMLFormElement>(null);
-
-  useEffect(() => {
-    if (isPending) {
-        setLocalState({ steps: [{ name: 'Checking Blacklist', status: 'running' }] });
-    }
-  }, [isPending]);
   
   useEffect(() => {
     if (state.error && !isPending) {
@@ -36,24 +25,9 @@ export default function ContentAnalyzer() {
         title: "Analysis Failed",
         description: state.error,
       });
-      setLocalState({ error: state.error, steps: [] });
-    }
-
-    // When the server action returns the stream
-    if (state.steps && 'value' in state.steps) {
-        const stream = state.steps.value;
-        const readStream = async () => {
-             for await (const update of readStreamableValue(stream)) {
-                setLocalState(prevState => ({ ...prevState, ...update }));
-            }
-        };
-        readStream();
     }
     
     if (state.result && !isPending) {
-      const finalState = { ...localState, result: state.result, webContext: state.webContext, isBlacklisted: state.isBlacklisted };
-      setLocalState(finalState);
-
       toast({
         variant: state.result.isSafe ? "success" : "destructive",
         title: state.result.isSafe ? "Content Verified" : "Potential Risk Detected",
@@ -65,21 +39,17 @@ export default function ContentAnalyzer() {
   }, [state, toast, isPending]);
 
  const handleFormSubmit = (formData: FormData) => {
-    setLocalState({ steps: [] }); // Reset local state on new submission
     formAction(formData);
   };
 
-  const showWelcome = !isPending && !localState.result && !localState.error;
-  const showStatus = isPending || (localState.steps && localState.steps.length > 0 && !localState.result);
+  const showWelcome = !isPending && !state.result && !state.error;
 
   return (
     <div className="w-full max-w-3xl space-y-8 px-4">
       <ContentForm formAction={handleFormSubmit} isPending={isPending} ref={formRef} />
       
-      {showStatus && <AnalysisStatus steps={localState.steps || []} />}
-
-      {localState.result && (
-        <AnalysisResult result={localState.result} webContext={localState.webContext} isBlacklisted={localState.isBlacklisted}/>
+      {state.result && (
+        <AnalysisResult result={state.result} webContext={state.webContext} isBlacklisted={state.isBlacklisted}/>
       )}
       
       {showWelcome && (
