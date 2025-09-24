@@ -7,9 +7,9 @@ interface TrustScoreGaugeProps {
 }
 
 const getScoreColor = (score: number) => {
-  if (score >= 75) return "hsl(var(--chart-2))"; // Green
-  if (score >= 40) return "hsl(var(--accent))"; // Orange/Yellow
-  return "hsl(var(--destructive))"; // Red
+  if (score >= 75) return "hsl(142.1 76.2% 36.3%)"; // Green
+  if (score >= 40) return "hsl(47.9 95.8% 53.1%)"; // Yellow
+  return "hsl(0 84.2% 60.2%)"; // Red
 };
 
 export default function TrustScoreGauge({ score }: TrustScoreGaugeProps) {
@@ -22,8 +22,8 @@ export default function TrustScoreGauge({ score }: TrustScoreGaugeProps) {
         <RadialBarChart
           cx="50%"
           cy="50%"
-          innerRadius="75%"
-          outerRadius="95%"
+          innerRadius="80%"
+          outerRadius="100%"
           barSize={12}
           data={data}
           startAngle={90}
@@ -38,18 +38,18 @@ export default function TrustScoreGauge({ score }: TrustScoreGaugeProps) {
           <RadialBar
             background={{ fill: "hsl(var(--muted))" }}
             dataKey="value"
-            cornerRadius={10}
+            cornerRadius={6}
           />
         </RadialBarChart>
       </ResponsiveContainer>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span
-          className="text-4xl font-bold font-headline"
+          className="text-5xl font-bold"
           style={{ color }}
         >
           {score}
         </span>
-        <span className="text-sm font-medium text-muted-foreground">
+        <span className="text-sm font-medium text-muted-foreground mt-1">
           Trust Score
         </span>
       </div>

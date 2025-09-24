@@ -26,17 +26,19 @@ export default function ContentAnalyzer() {
   }, [state.error, toast]);
 
   return (
-    <div className="w-full max-w-2xl space-y-8">
+    <div className="w-full max-w-3xl space-y-8 px-4">
       <ContentForm formAction={formAction} />
       {state.result ? (
-        <AnalysisResult result={state.result} />
+        <AnalysisResult result={state.result} webContext={state.webContext} isBlacklisted={state.isBlacklisted}/>
       ) : (
         !state.error && (
-            <Card className="w-full animate-fade-in">
+            <Card className="w-full fade-in border-dashed">
                 <CardContent className="flex flex-col items-center justify-center p-10 text-center">
-                    <LogoIcon className="h-12 w-12 text-muted-foreground/50 mb-4" />
-                    <h3 className="text-lg font-medium text-muted-foreground">Welcome to Trust Navigator</h3>
-                    <p className="text-sm text-muted-foreground/80">Enter any digital content to begin your safety analysis.</p>
+                    <LogoIcon className="h-16 w-16 text-muted-foreground/30 mb-6" />
+                    <h3 className="text-xl font-medium text-muted-foreground">Welcome to Trust Navigator</h3>
+                    <p className="text-sm text-muted-foreground/80 max-w-md mx-auto">
+                        Your AI-powered assistant for assessing the safety and trustworthiness of digital content. Paste a link, email, or text to get started.
+                    </p>
                 </CardContent>
             </Card>
         )

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Link2, Mail, Users, FileText, Loader2 } from "lucide-react";
+import { Link, Mail, AtSign, FileText, Loader2, Wand2 } from "lucide-react";
 import { Label } from "../ui/label";
 
 interface ContentFormProps {
@@ -15,14 +15,17 @@ interface ContentFormProps {
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending} className="w-full sm:w-auto">
+    <Button type="submit" disabled={pending} size="lg" className="w-full sm:w-auto">
       {pending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           Analyzing...
         </>
       ) : (
-        "Analyze Content"
+        <>
+            <Wand2 className="mr-2"/>
+            Analyze Content
+        </>
       )}
     </Button>
   );
@@ -32,36 +35,36 @@ export default function ContentForm({ formAction }: ContentFormProps) {
   return (
     <form action={formAction}>
       <Card>
-        <CardHeader>
-          <CardTitle>Content Analysis</CardTitle>
-          <CardDescription>
-            Enter a URL, email, social media profile, or text snippet to analyze its safety and trustworthiness.
+        <CardHeader className="text-center">
+          <CardTitle className="text-3xl font-bold">Analyze Digital Content</CardTitle>
+          <CardDescription className="text-md text-muted-foreground">
+            Enter a URL, email, social media profile, or text to check its safety.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label>Content Type</Label>
+            <Label className="sr-only">Content Type</Label>
             <Tabs defaultValue="link" className="w-full">
-              <TabsList className="grid w-full grid-cols-4">
-                <TabsTrigger value="link"><Link2 className="h-4 w-4 sm:mr-2"/> <span className="hidden sm:inline">Link</span></TabsTrigger>
-                <TabsTrigger value="email"><Mail className="h-4 w-4 sm:mr-2"/> <span className="hidden sm:inline">Email</span></TabsTrigger>
-                <TabsTrigger value="social"><Users className="h-4 w-4 sm:mr-2"/> <span className="hidden sm:inline">Social</span></TabsTrigger>
-                <TabsTrigger value="text"><FileText className="h-4 w-4 sm:mr-2"/> <span className="hidden sm:inline">Text</span></TabsTrigger>
+              <TabsList className="grid w-full grid-cols-4 h-12">
+                <TabsTrigger value="link" className="text-sm gap-2"><Link className="h-5 w-5"/> <span className="hidden sm:inline">Link</span></TabsTrigger>
+                <TabsTrigger value="email" className="text-sm gap-2"><Mail className="h-5 w-5"/> <span className="hidden sm:inline">Email</span></TabsTrigger>
+                <TabsTrigger value="social" className="text-sm gap-2"><AtSign className="h-5 w-5"/> <span className="hidden sm:inline">Social</span></TabsTrigger>
+                <TabsTrigger value="text" className="text-sm gap-2"><FileText className="h-5 w-5"/> <span className="hidden sm:inline">Text</span></TabsTrigger>
               </TabsList>
             </Tabs>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="content-input">Content</Label>
+            <Label htmlFor="content-input" className="sr-only">Content</Label>
             <Textarea
               id="content-input"
               name="content"
-              placeholder="e.g., https://example.com"
-              className="min-h-[120px] resize-y"
+              placeholder="e.g., https://example.com or 'You've won a prize!...'"
+              className="min-h-[150px] resize-y text-base"
               required
             />
           </div>
         </CardContent>
-        <CardFooter className="flex justify-end">
+        <CardFooter className="flex justify-center">
           <SubmitButton />
         </CardFooter>
       </Card>
