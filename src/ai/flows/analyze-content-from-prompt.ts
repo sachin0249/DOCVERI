@@ -12,6 +12,7 @@ import {z} from 'genkit';
 
 const AnalyzeContentFromPromptInputSchema = z.object({
   content: z.string().describe('The content to analyze, which can be a URL, text snippet, email, or social media profile.'),
+  platform: z.string().nullable().describe('The social media platform if identified.'),
 });
 export type AnalyzeContentFromPromptInput = z.infer<typeof AnalyzeContentFromPromptInputSchema>;
 
@@ -46,7 +47,7 @@ Content to analyze:
 **Specific Guidelines:**
 
 *   **For all content:** Consider source reliability, potential for harm (phishing, scams, malware), and presence on blacklists or in scam reports.
-*   **For Social Media Profiles:** If the content is identified as a social media profile (e.g., from X/Twitter, Instagram, Facebook), perform a deeper study. Look for red flags such as:
+*   **For Social Media Profiles:** If a platform is specified ({{#if platform}}'{{platform}}'{{else}}a social media platform{{/if}}), perform a deeper study. In your summary, mention the platform. Look for red flags such as:
     *   Lack of verification badges on profiles that should have them.
     *   Suspiciously low or high follower/following ratios.
     *   A history of spammy or malicious posts.

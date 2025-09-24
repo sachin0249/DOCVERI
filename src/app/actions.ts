@@ -25,7 +25,7 @@ const detectSocialPlatform = (content: string): string | null => {
     if (lowerContent.includes('instagram.com')) return 'Instagram';
     if (lowerContent.includes('linkedin.com')) return 'LinkedIn';
     if (lowerContent.includes('tiktok.com')) return 'TikTok';
-    if (content.startsWith('@')) return 'a social media handle';
+    if (content.startsWith('@')) return 'X (formerly Twitter)';
     return null;
 }
 
@@ -48,9 +48,10 @@ export async function analyzeContentAction(
     const isBlacklisted = checkBlacklist(content);
     
     let combinedContent = `Analyze the following content for safety and trustworthiness:\n\n---\n\n${content}\n\n---\n`;
+    let platform: string | null = null;
 
     if (contentType === 'social') {
-        const platform = detectSocialPlatform(content);
+        platform = detectSocialPlatform(content);
         if (platform) {
             combinedContent = `The user has submitted a social media profile from or related to ${platform}. Please perform a deep study on the following handle/URL: ${content}\n`;
         } else {
@@ -74,6 +75,7 @@ export async function analyzeContentAction(
 
     const analysisResult = await analyzeContentFromPrompt({
       content: combinedContent,
+      platform,
     });
     
     return { 
