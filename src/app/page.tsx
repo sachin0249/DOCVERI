@@ -8,7 +8,9 @@ export default function Home() {
       <Header />
       <main className="flex flex-1 flex-col items-center justify-start p-4 pt-12 md:pt-20">
         <ContentAnalyzer />
-        <HowItWorks />
+        <div id="how-it-works" className="w-full">
+            <HowItWorks />
+        </div>
       </main>
     </div>
   );
