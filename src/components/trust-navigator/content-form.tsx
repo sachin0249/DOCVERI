@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, forwardRef } from "react";
 import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,13 +13,13 @@ import { cn } from "@/lib/utils";
 
 interface ContentFormProps {
   formAction: (payload: FormData) => void;
+  isPending: boolean;
 }
 
-function SubmitButton() {
-  const { pending } = useFormStatus();
+function SubmitButton({ isPending }: { isPending: boolean }) {
   return (
-    <Button type="submit" disabled={pending} size="lg" className="w-full sm:w-auto">
-      {pending ? (
+    <Button type="submit" disabled={isPending} size="lg" className="w-full sm:w-auto">
+      {isPending ? (
         <>
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           Analyzing...
@@ -33,12 +34,10 @@ function SubmitButton() {
   );
 }
 
-export default function ContentForm({ formAction }: ContentFormProps) {
+const ContentForm = forwardRef<HTMLFormElement, ContentFormProps>(({ formAction, isPending }, ref) => {
   const [activeTab, setActiveTab] = useState("link");
   const [isSwitching, setIsSwitching] = useState(false);
-  const formRef = useRef<HTMLFormElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-
 
   const placeholders: { [key: string]: string } = {
     link: "e.g., https://example.com/some-page",
@@ -48,6 +47,7 @@ export default function ContentForm({ formAction }: ContentFormProps) {
   }
   
   const handleTabChange = (value: string) => {
+    if (isPending) return;
     setIsSwitching(true);
     setTimeout(() => {
         setActiveTab(value);
@@ -55,11 +55,11 @@ export default function ContentForm({ formAction }: ContentFormProps) {
         if (textareaRef.current) {
             textareaRef.current.value = "";
         }
-    }, 150); // Corresponds to the fade-out animation duration
+    }, 150); 
   }
 
   return (
-    <form action={formAction} ref={formRef}>
+    <form action={formAction} ref={ref}>
       <Card>
         <CardHeader className="text-center">
           <CardTitle className="text-3xl font-bold">Analyze Digital Content</CardTitle>
@@ -78,10 +78,10 @@ export default function ContentForm({ formAction }: ContentFormProps) {
               value={activeTab}
             >
               <TabsList className="grid w-full grid-cols-4 h-12">
-                <TabsTrigger value="link" className="text-sm gap-2"><Link className="h-5 w-5"/> <span className="hidden sm:inline">Link</span></TabsTrigger>
-                <TabsTrigger value="email" className="text-sm gap-2"><Mail className="h-5 w-5"/> <span className="hidden sm:inline">Email</span></TabsTrigger>
-                <TabsTrigger value="social" className="text-sm gap-2"><AtSign className="h-5 w-5"/> <span className="hidden sm:inline">Social</span></TabsTrigger>
-                <TabsTrigger value="text" className="text-sm gap-2"><FileText className="h-5 w-5"/> <span className="hidden sm:inline">Text</span></TabsTrigger>
+                <TabsTrigger value="link" className="text-sm gap-2" disabled={isPending}><Link className="h-5 w-5"/> <span className="hidden sm:inline">Link</span></TabsTrigger>
+                <TabsTrigger value="email" className="text-sm gap-2" disabled={isPending}><Mail className="h-5 w-5"/> <span className="hidden sm:inline">Email</span></TabsTrigger>
+                <TabsTrigger value="social" className="text-sm gap-2" disabled={isPending}><AtSign className="h-5 w-5"/> <span className="hidden sm:inline">Social</span></TabsTrigger>
+                <TabsTrigger value="text" className="text-sm gap-2" disabled={isPending}><FileText className="h-5 w-5"/> <span className="hidden sm:inline">Text</span></TabsTrigger>
               </TabsList>
             </Tabs>
           </div>
@@ -99,13 +99,17 @@ export default function ContentForm({ formAction }: ContentFormProps) {
               )}
               required
               minLength={1}
+              disabled={isPending}
             />
           </div>
         </CardContent>
         <CardFooter className="flex justify-center">
-          <SubmitButton />
+          <SubmitButton isPending={isPending} />
         </CardFooter>
       </Card>
     </form>
   );
-}
+});
+
+ContentForm.displayName = "ContentForm";
+export default ContentForm;
