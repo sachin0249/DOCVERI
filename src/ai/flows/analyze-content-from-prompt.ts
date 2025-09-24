@@ -47,7 +47,7 @@ Content to analyze:
 **Specific Guidelines:**
 
 *   **For all content:** Consider source reliability, potential for harm (phishing, scams, malware), and presence on blacklists or in scam reports.
-*   **For Social Media Profiles:** If a platform is specified ({{#if platform}}'{{platform}}'{{else}}a social media platform{{/if}}), perform a deeper study. In your summary, mention the platform. Look for red flags such as:
+*   **For Social Media Profiles:** If a platform is specified ({{#if platform}}'{{platform}}'{{else}}a social media platform{{/if}}), perform a deeper study. In your summary, mention the platform. If the platform is not specified, try to infer it from the content and state it in your summary. Look for red flags such as:
     *   Lack of verification badges on profiles that should have them.
     *   Suspiciously low or high follower/following ratios.
     *   A history of spammy or malicious posts.

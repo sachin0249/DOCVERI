@@ -25,7 +25,8 @@ const detectSocialPlatform = (content: string): string | null => {
     if (lowerContent.includes('instagram.com')) return 'Instagram';
     if (lowerContent.includes('linkedin.com')) return 'LinkedIn';
     if (lowerContent.includes('tiktok.com')) return 'TikTok';
-    if (content.startsWith('@')) return 'X (formerly Twitter)';
+    // Removed the faulty assumption that @-handles are always Twitter.
+    // The AI will handle the ambiguity if no URL is provided.
     return null;
 }
 
