@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link, Mail, AtSign, FileText, Loader2, Wand2 } from "lucide-react";
 import { Label } from "../ui/label";
+import { cn } from "@/lib/utils";
 
 interface ContentFormProps {
   formAction: (payload: FormData) => void;
@@ -34,7 +35,10 @@ function SubmitButton() {
 
 export default function ContentForm({ formAction }: ContentFormProps) {
   const [activeTab, setActiveTab] = useState("link");
+  const [isSwitching, setIsSwitching] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
 
   const placeholders: { [key: string]: string } = {
     link: "e.g., https://example.com/some-page",
@@ -44,7 +48,15 @@ export default function ContentForm({ formAction }: ContentFormProps) {
   }
   
   const handleTabChange = (value: string) => {
+    setIsSwitching(true);
     setActiveTab(value);
+    // Reset form content when switching tabs
+    if (textareaRef.current) {
+        textareaRef.current.value = "";
+    }
+    setTimeout(() => {
+        setIsSwitching(false);
+    }, 500); // Duration of the animation
   }
 
   return (
@@ -64,6 +76,7 @@ export default function ContentForm({ formAction }: ContentFormProps) {
               defaultValue="link" 
               className="w-full"
               onValueChange={handleTabChange}
+              value={activeTab}
             >
               <TabsList className="grid w-full grid-cols-4 h-12">
                 <TabsTrigger value="link" className="text-sm gap-2"><Link className="h-5 w-5"/> <span className="hidden sm:inline">Link</span></TabsTrigger>
@@ -76,10 +89,15 @@ export default function ContentForm({ formAction }: ContentFormProps) {
           <div className="space-y-2">
             <Label htmlFor="content-input" className="sr-only">Content</Label>
             <Textarea
+              ref={textareaRef}
               id="content-input"
+              key={activeTab} // Force re-render on tab change to trigger animation
               name="content"
               placeholder={placeholders[activeTab]}
-              className="min-h-[150px] resize-y text-base"
+              className={cn(
+                "min-h-[150px] resize-y text-base",
+                "fade-in" // Apply animation class
+              )}
               required
               minLength={1}
             />
