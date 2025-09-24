@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { analyzeContentAction, type AnalysisState } from "@/app/actions";
 import ContentForm from "@/components/trust-navigator/content-form";
@@ -12,7 +12,7 @@ import { LogoIcon } from "../icons";
 const initialState: AnalysisState = {};
 
 export default function ContentAnalyzer() {
-  const [state, formAction] = useFormState(analyzeContentAction, initialState);
+  const [state, formAction] = useActionState(analyzeContentAction, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
