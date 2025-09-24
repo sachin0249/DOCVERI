@@ -10,7 +10,6 @@ import { sleep } from '@/lib/utils';
 
 const formSchema = z.object({
   content: z.string().min(1, 'Content cannot be empty.').max(5000, 'Content must be at most 5000 characters long.'),
-  contentType: z.string(), 
 });
 
 export type AnalysisStep = {
@@ -41,7 +40,6 @@ async function* runAnalysis(content: string, platform: string | null): AsyncGene
   yield {
     steps: [{ name: 'Checking Blacklist', status: 'running' }]
   };
-  await sleep(500); 
 
   const isBlacklisted = checkBlacklist(content);
   let combinedContent = `Task: Analyze the following content for safety and trustworthiness.\n\nContent to analyze:\n---\n${content}\n---\n`;
@@ -59,7 +57,6 @@ async function* runAnalysis(content: string, platform: string | null): AsyncGene
       { name: 'Searching Web', status: 'running' }
     ]
   };
-  await sleep(500);
 
   const { searchResults } = await gatherWebContext({ query: content });
   
@@ -77,7 +74,6 @@ async function* runAnalysis(content: string, platform: string | null): AsyncGene
       { name: 'Analyzing Content', status: 'running' },
     ]
   };
-  await sleep(500);
 
   const analysisResult = await analyzeContentFromPrompt({
     content: combinedContent,
@@ -104,7 +100,6 @@ export async function analyzeContentAction(
     try {
       const validatedFields = formSchema.safeParse({
         content: formData.get('content'),
-        contentType: formData.get('contentType'),
       });
 
       if (!validatedFields.success) {
