@@ -8,6 +8,7 @@ import ContentForm from "@/components/trust-navigator/content-form";
 import AnalysisResult from "@/components/trust-navigator/analysis-result";
 import { Card, CardContent } from "@/components/ui/card";
 import { LogoIcon } from "../icons";
+import { Shield, ShieldAlert } from "lucide-react";
 
 const initialState: AnalysisState = {};
 
@@ -23,7 +24,15 @@ export default function ContentAnalyzer() {
         description: state.error,
       });
     }
-  }, [state.error, toast]);
+    if (state.result) {
+        toast({
+            variant: state.result.isSafe ? "success" : "destructive",
+            title: state.result.isSafe ? "Content Verified" : "Potential Risk Detected",
+            description: state.result.isSafe ? "The analyzed content appears to be safe." : "Proceed with caution. See the report for details.",
+            action: state.result.isSafe ? <Shield className="text-green-500" /> : <ShieldAlert className="text-white" />,
+        })
+    }
+  }, [state, toast]);
 
   return (
     <div className="w-full max-w-3xl space-y-8 px-4">
