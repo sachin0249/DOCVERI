@@ -1,6 +1,5 @@
 import Header from "@/components/layout/header";
 import ContentAnalyzer from "@/components/trust-navigator/content-analyzer";
-import HowItWorks from "@/components/trust-navigator/how-it-works";
 
 export default function Home() {
   const currentYear = new Date().getFullYear();
@@ -13,7 +12,7 @@ export default function Home() {
       </main>
       <footer className="w-full border-t bg-background/95 py-4">
         <div className="container mx-auto text-center text-sm text-muted-foreground">
-          <p>&copy; {currentYear} Trust Navigator™. All Rights Reserved. Tushar.</p>
+          <p>&copy; {currentYear} Trust Navigator™. All Rights Reserved to Tushar.</p>
         </div>
       </footer>
     </div>
