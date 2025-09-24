@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Search, ShieldCheck, Cpu, BarChart3, Bot } from "lucide-react";
+import { Search, ShieldCheck, Bot, BarChart3 } from "lucide-react";
 
-const steps = [
+export const steps = [
   {
     icon: <Search className="h-8 w-8 text-primary" />,
     title: "1. Content Submission",
