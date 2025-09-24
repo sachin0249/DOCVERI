@@ -17,9 +17,9 @@ export default function Header() {
         </h1>
       </div>
       <div className="flex items-center gap-2">
+        <ThemeToggle />
         <InfoDialog />
         <HelpDialog />
-        <ThemeToggle />
       </div>
     </header>
   );
