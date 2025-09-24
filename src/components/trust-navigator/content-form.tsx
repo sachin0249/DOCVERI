@@ -49,14 +49,13 @@ export default function ContentForm({ formAction }: ContentFormProps) {
   
   const handleTabChange = (value: string) => {
     setIsSwitching(true);
-    setActiveTab(value);
-    // Reset form content when switching tabs
-    if (textareaRef.current) {
-        textareaRef.current.value = "";
-    }
     setTimeout(() => {
+        setActiveTab(value);
         setIsSwitching(false);
-    }, 500); // Duration of the animation
+        if (textareaRef.current) {
+            textareaRef.current.value = "";
+        }
+    }, 150); // Corresponds to the fade-out animation duration
   }
 
   return (
@@ -91,12 +90,12 @@ export default function ContentForm({ formAction }: ContentFormProps) {
             <Textarea
               ref={textareaRef}
               id="content-input"
-              key={activeTab} // Force re-render on tab change to trigger animation
+              key={activeTab}
               name="content"
               placeholder={placeholders[activeTab]}
               className={cn(
-                "min-h-[150px] resize-y text-base",
-                "fade-in" // Apply animation class
+                "min-h-[150px] resize-y text-base transition-opacity duration-150",
+                isSwitching ? 'fade-out' : 'fade-in'
               )}
               required
               minLength={1}
