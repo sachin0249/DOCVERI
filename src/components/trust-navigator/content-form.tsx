@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -32,6 +33,15 @@ function SubmitButton() {
 }
 
 export default function ContentForm({ formAction }: ContentFormProps) {
+  const [activeTab, setActiveTab] = useState("link");
+
+  const placeholders: { [key: string]: string } = {
+    link: "e.g., https://example.com/some-page",
+    email: "e.g., Paste the full email content here, including headers if possible.",
+    social: "e.g., @someuser or https://www.facebook.com/some.profile",
+    text: "e.g., 'Congratulations! You've won a special prize...'"
+  }
+
   return (
     <form action={formAction}>
       <Card>
@@ -44,7 +54,11 @@ export default function ContentForm({ formAction }: ContentFormProps) {
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <Label className="sr-only">Content Type</Label>
-            <Tabs defaultValue="link" className="w-full">
+            <Tabs 
+              defaultValue="link" 
+              className="w-full"
+              onValueChange={(value) => setActiveTab(value)}
+            >
               <TabsList className="grid w-full grid-cols-4 h-12">
                 <TabsTrigger value="link" className="text-sm gap-2"><Link className="h-5 w-5"/> <span className="hidden sm:inline">Link</span></TabsTrigger>
                 <TabsTrigger value="email" className="text-sm gap-2"><Mail className="h-5 w-5"/> <span className="hidden sm:inline">Email</span></TabsTrigger>
@@ -58,7 +72,7 @@ export default function ContentForm({ formAction }: ContentFormProps) {
             <Textarea
               id="content-input"
               name="content"
-              placeholder="e.g., https://example.com or 'You've won a prize!...'"
+              placeholder={placeholders[activeTab]}
               className="min-h-[150px] resize-y text-base"
               required
             />
