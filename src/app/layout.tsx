@@ -7,7 +7,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: 'Trust Navigator',
+  title: 'CultiCom Trust',
   description: 'Analyze digital content for safety and trustworthiness.',
 };
 

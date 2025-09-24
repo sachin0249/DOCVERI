@@ -35,7 +35,7 @@ export default function ContentAnalyzer() {
             <Card className="w-full fade-in border-dashed">
                 <CardContent className="flex flex-col items-center justify-center p-10 text-center">
                     <LogoIcon className="h-16 w-16 text-muted-foreground/30 mb-6" />
-                    <h3 className="text-xl font-medium text-muted-foreground">Welcome to Trust Navigator</h3>
+                    <h3 className="text-xl font-medium text-muted-foreground">Welcome to CultiCom Trust</h3>
                     <p className="text-sm text-muted-foreground/80 max-w-md mx-auto">
                         Your AI-powered assistant for assessing the safety and trustworthiness of digital content. Paste a link, email, or text to get started.
                     </p>
