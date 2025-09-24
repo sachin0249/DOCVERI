@@ -7,7 +7,8 @@ import { gatherWebContext } from '@/ai/flows/gather-web-context-for-analysis';
 import { checkBlacklist } from '@/lib/blacklist';
 
 const formSchema = z.object({
-  content: z.string().min(10, 'Content must be at least 10 characters long.').max(5000, 'Content must be at most 5000 characters long.'),
+  content: z.string().min(1, 'Content cannot be empty.').max(5000, 'Content must be at most 5000 characters long.'),
+  contentType: z.string(),
 });
 
 export type AnalysisState = {
@@ -17,6 +18,17 @@ export type AnalysisState = {
   webContext?: string[];
 };
 
+const detectSocialPlatform = (content: string): string | null => {
+    const lowerContent = content.toLowerCase();
+    if (lowerContent.includes('twitter.com') || lowerContent.includes('x.com')) return 'X (formerly Twitter)';
+    if (lowerContent.includes('facebook.com')) return 'Facebook';
+    if (lowerContent.includes('instagram.com')) return 'Instagram';
+    if (lowerContent.includes('linkedin.com')) return 'LinkedIn';
+    if (lowerContent.includes('tiktok.com')) return 'TikTok';
+    if (content.startsWith('@')) return 'a social media handle';
+    return null;
+}
+
 export async function analyzeContentAction(
   prevState: AnalysisState,
   formData: FormData
@@ -24,17 +36,27 @@ export async function analyzeContentAction(
   try {
     const validatedFields = formSchema.safeParse({
       content: formData.get('content'),
+      contentType: formData.get('contentType'),
     });
 
     if (!validatedFields.success) {
       return { error: validatedFields.error.errors.map((e) => e.message).join(', ') };
     }
     
-    const { content } = validatedFields.data;
+    const { content, contentType } = validatedFields.data;
 
     const isBlacklisted = checkBlacklist(content);
     
     let combinedContent = `Analyze the following content for safety and trustworthiness:\n\n---\n\n${content}\n\n---\n`;
+
+    if (contentType === 'social') {
+        const platform = detectSocialPlatform(content);
+        if (platform) {
+            combinedContent = `The user has submitted a social media profile from or related to ${platform}. Please perform a deep study on the following handle/URL: ${content}\n`;
+        } else {
+            combinedContent = `The user has submitted the following social media profile. The platform is not specified, so analyze it as a general handle: ${content}\n`;
+        }
+    }
 
     if (isBlacklisted) {
       combinedContent += '\nBlacklist Check Result: The content matched an entry on our blacklist. This is a strong negative signal.\n';

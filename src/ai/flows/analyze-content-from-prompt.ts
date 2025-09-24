@@ -31,11 +31,29 @@ const analyzeContentFromPromptPrompt = ai.definePrompt({
   name: 'analyzeContentFromPromptPrompt',
   input: {schema: AnalyzeContentFromPromptInputSchema},
   output: {schema: AnalyzeContentFromPromptOutputSchema},
-  prompt: `You are an AI assistant designed to analyze the safety and trustworthiness of digital content. Given the following content, assess its safety, generate a trust score (0-100), provide a summary, and make a safety determination.
+  prompt: `You are an AI assistant specializing in digital content safety and trustworthiness. Your task is to analyze the provided content and assess its potential risks.
 
-Content to analyze: {{{content}}}
+Content to analyze:
+{{{content}}}
 
-Consider factors such as source reliability, potential for harm, and presence on blacklists.`,
+**Analysis Instructions:**
+
+1.  **Overall Assessment:** Determine the safety and trustworthiness of the content.
+2.  **Trust Score:** Assign a numerical trust score from 0 (very untrustworthy) to 100 (very trustworthy).
+3.  **Summary:** Provide a concise summary of your findings.
+4.  **Safety Determination:** Conclude with a boolean \`isSafe\` value.
+
+**Specific Guidelines:**
+
+*   **For all content:** Consider source reliability, potential for harm (phishing, scams, malware), and presence on blacklists or in scam reports.
+*   **For Social Media Profiles:** If the content is identified as a social media profile (e.g., from X/Twitter, Instagram, Facebook), perform a deeper study. Look for red flags such as:
+    *   Lack of verification badges on profiles that should have them.
+    *   Suspiciously low or high follower/following ratios.
+    *   A history of spammy or malicious posts.
+    *   Reports of the handle being involved in scams.
+    *   Generic or stolen profile pictures and bios.
+*   **For Links:** Analyze the URL for signs of phishing or malicious intent. Check the domain's reputation.
+*   **For Emails/Text:** Look for common phishing tactics, suspicious links, urgent calls to action, and grammatical errors.`,
 });
 
 const analyzeContentFromPromptFlow = ai.defineFlow(

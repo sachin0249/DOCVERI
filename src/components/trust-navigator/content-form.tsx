@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -34,16 +34,21 @@ function SubmitButton() {
 
 export default function ContentForm({ formAction }: ContentFormProps) {
   const [activeTab, setActiveTab] = useState("link");
+  const formRef = useRef<HTMLFormElement>(null);
 
   const placeholders: { [key: string]: string } = {
     link: "e.g., https://example.com/some-page",
     email: "e.g., Paste the full email content here, including headers if possible.",
-    social: "e.g., @someuser or https://www.facebook.com/some.profile",
-    text: "e.g., 'Congratulations! You've won a special prize...'"
+    social: "e.g., @someuser or https://twitter.com/some_profile",
+    text: "e.g., 'Congratulations! You\\'ve won a special prize...'"
+  }
+  
+  const handleTabChange = (value: string) => {
+    setActiveTab(value);
   }
 
   return (
-    <form action={formAction}>
+    <form action={formAction} ref={formRef}>
       <Card>
         <CardHeader className="text-center">
           <CardTitle className="text-3xl font-bold">Analyze Digital Content</CardTitle>
@@ -54,10 +59,11 @@ export default function ContentForm({ formAction }: ContentFormProps) {
         <CardContent className="space-y-4">
           <div className="space-y-2">
             <Label className="sr-only">Content Type</Label>
+            <input type="hidden" name="contentType" value={activeTab} />
             <Tabs 
               defaultValue="link" 
               className="w-full"
-              onValueChange={(value) => setActiveTab(value)}
+              onValueChange={handleTabChange}
             >
               <TabsList className="grid w-full grid-cols-4 h-12">
                 <TabsTrigger value="link" className="text-sm gap-2"><Link className="h-5 w-5"/> <span className="hidden sm:inline">Link</span></TabsTrigger>
@@ -75,6 +81,7 @@ export default function ContentForm({ formAction }: ContentFormProps) {
               placeholder={placeholders[activeTab]}
               className="min-h-[150px] resize-y text-base"
               required
+              minLength={1}
             />
           </div>
         </CardContent>
