@@ -5,6 +5,7 @@ import { ThemeToggle } from "../theme-toggle";
 import { Button } from "../ui/button";
 import { HelpCircle, Info } from "lucide-react";
 import HelpDialog from "./help-dialog";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 
 export default function Header() {
     const scrollToInfo = () => {
@@ -23,9 +24,18 @@ export default function Header() {
         </h1>
       </div>
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" aria-label="How it works" onClick={scrollToInfo}>
-            <Info className="h-5 w-5" />
-        </Button>
+        <TooltipProvider>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <Button variant="ghost" size="icon" aria-label="How it works" onClick={scrollToInfo}>
+                        <Info className="h-5 w-5" />
+                    </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                    <p>How It Works</p>
+                </TooltipContent>
+            </Tooltip>
+        </TooltipProvider>
         <HelpDialog />
         <ThemeToggle />
       </div>

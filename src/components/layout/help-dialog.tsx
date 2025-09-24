@@ -10,15 +10,25 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "../ui/button";
 import { HelpCircle, Link, Mail, AtSign, FileText } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 
 export default function HelpDialog() {
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Help">
-          <HelpCircle className="h-5 w-5" />
-        </Button>
-      </DialogTrigger>
+      <TooltipProvider>
+        <Tooltip>
+            <TooltipTrigger asChild>
+                <DialogTrigger asChild>
+                    <Button variant="ghost" size="icon" aria-label="Help">
+                    <HelpCircle className="h-5 w-5" />
+                    </Button>
+                </DialogTrigger>
+            </TooltipTrigger>
+            <TooltipContent>
+                <p>Help</p>
+            </TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
       <DialogContent className="sm:max-w-[480px]">
         <DialogHeader>
           <DialogTitle className="text-2xl">Help Center</DialogTitle>
