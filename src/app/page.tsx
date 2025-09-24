@@ -3,6 +3,8 @@ import ContentAnalyzer from "@/components/trust-navigator/content-analyzer";
 import HowItWorks from "@/components/trust-navigator/how-it-works";
 
 export default function Home() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <div className="flex min-h-screen w-full flex-col">
       <Header />
@@ -12,6 +14,11 @@ export default function Home() {
             <HowItWorks />
         </div>
       </main>
+      <footer className="w-full border-t bg-background/95 py-4">
+        <div className="container mx-auto text-center text-sm text-muted-foreground">
+          <p>&copy; {currentYear} Trust Navigator™. All Rights Reserved. A project by tushar.</p>
+        </div>
+      </footer>
     </div>
   );
 }
