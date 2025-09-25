@@ -3,7 +3,7 @@
 
 import { z } from 'zod';
 import { analyzeContentFromPrompt, type AnalyzeContentFromPromptOutput } from '@/ai/flows/analyze-content-from-prompt';
-import { gatherWebContext } from '@/ai/flows/gather-web-context-for-analysis';
+import { gatherWebContext, type GatherWebContextOutput } from '@/ai/flows/gather-web-context-for-analysis';
 import { checkBlacklist } from '@/lib/blacklist';
 
 const formSchema = z.object({
@@ -14,7 +14,7 @@ export type AnalysisState = {
   result?: AnalyzeContentFromPromptOutput & { originalContent: string };
   error?: string;
   isBlacklisted?: boolean;
-  webContext?: string[];
+  webContext?: GatherWebContextOutput['searchResults'];
 };
 
 const detectSocialPlatform = (content: string): string | null => {
@@ -55,16 +55,20 @@ export async function analyzeContentAction(
       combinedContent += '\nBlacklist Check Result: The content did not match any entries on our blacklist.\n';
     }
 
-    // Step 2: Gather Web Context
-    const { searchResults } = await gatherWebContext({ query: content });
+    // Step 2: Gather and Normalize Web Context using the new middleware flow
+    const webContextData = await gatherWebContext({ query: content });
     
-    if (searchResults && searchResults.length > 0) {
-      combinedContent += `\nAdditional Web Context from Search:\n${searchResults.slice(0, 5).join('\n---\n')}`;
+    // Append the structured, normalized context to the main prompt
+    if (webContextData.rawContext) {
+      combinedContent += `\n--- START WEB CONTEXT ---\n`;
+      combinedContent += `Reputation Signals Extracted from Web Search:\n${JSON.stringify(webContextData.reputationSignals, null, 2)}\n\n`;
+      combinedContent += `Raw Search Results:\n${webContextData.rawContext}`;
+      combinedContent += `\n--- END WEB CONTEXT ---\n`;
     } else {
       combinedContent += `\nAdditional Web Context from Search: No relevant information found.`;
     }
 
-    // Step 3: Analyze Content with AI
+    // Step 3: Analyze Content with AI, now with better structured context
     const analysisResult = await analyzeContentFromPrompt({
       content: combinedContent,
       platform: platform,
@@ -72,7 +76,7 @@ export async function analyzeContentAction(
 
     return {
       result: { ...analysisResult, originalContent: content },
-      webContext: searchResults,
+      webContext: webContextData.searchResults,
       isBlacklisted,
     };
 
