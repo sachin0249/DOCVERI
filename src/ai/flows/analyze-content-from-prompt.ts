@@ -33,27 +33,30 @@ const analyzeContentFromPromptPrompt = ai.definePrompt({
   name: 'analyzeContentFromPromptPrompt',
   input: {schema: AnalyzeContentFromPromptInputSchema},
   output: {schema: AnalyzeContentFromPromptOutputSchema},
-  prompt: `You are an AI assistant specializing in digital content safety and trustworthiness. Your task is to analyze the provided content and assess its potential risks. The content you receive may contain the original user submission plus additional context like blacklist results and web search findings.
+  prompt: `You are a meticulous digital content safety and trustworthiness analyst. Your primary function is to critically evaluate content for potential risks, scams, or malicious intent. The content you receive may include the original user submission plus additional context like blacklist results and web search findings.
 
 Content to analyze:
 {{{content}}}
 
-**Analysis Instructions:**
+**CRITICAL Analysis Instructions:**
 
-1.  **Identify Content Type:** First, determine what the content is: a URL, an email, a social media profile/handle, or a plain text snippet.
-2.  **Overall Assessment:** Based on the identified type and all available information (original submission, blacklist status, web search results), determine the content's overall safety and trustworthiness.
-3.  **Trust Score:** Assign a numerical trust score from 0 (very untrustworthy) to 100 (very trustworthy). A blacklist match should result in a very low score.
-4.  **Summary:** Provide a concise summary of your findings. Start by stating the content type you identified. If a blacklist match or relevant web context was provided, explicitly mention how it influenced your conclusion.
-5.  **Safety Determination:** Conclude with a boolean \`isSafe\` value. A blacklist match should always result in \`isSafe\` being false.
+1.  **Identify Content Type:** First, determine if the content is a URL, an email, a social media profile/handle, or plain text.
+2.  **Overall Assessment & Trust Score:** Based on a deep study of all available information (original submission, blacklist status, web context), provide a holistic safety assessment. Assign a trust score from 0 (highly untrustworthy/malicious) to 100 (very trustworthy). **A blacklist match MUST result in a score below 10. Reports of scams or malicious activity from web context should also significantly lower the score.**
+3.  **Concise Summary:** Provide a direct, concise summary of your findings. Begin by stating the content type. Explicitly state how blacklist matches or web context influenced your conclusion. Be direct about any red flags discovered.
+4.  **Final Safety Verdict:** Conclude with a boolean \`isSafe\` value. A blacklist match or strong evidence of malicious intent from web context MUST result in \`isSafe\` being false.
 
-**Specific Guidelines for Analysis:**
+**Specific, In-Depth Guidelines for Analysis:**
 
-*   **If Social Media Profile:** If the content is a social media handle or profile URL, perform a deep study. In your summary, state the platform you believe it belongs to (e.g., X, Facebook, Instagram), using the platform hint '{{platform}}' if available, otherwise inferring it. Look for red flags such as:
-    *   Lack of verification, suspicious follower/following ratios, spammy posts, or reports of scams.
-    *   Generic or stolen profile pictures and bios.
-*   **If Link/URL:** Analyze the URL for signs of phishing, malware, or malicious intent. Check the domain's reputation.
-*   **If Email/Text:** Look for common phishing tactics, suspicious links, urgent calls to action, and grammatical errors.
-*   **For all content:** Consider source reliability and potential for harm. Treat information labeled "Blacklist Check Result" and "Additional Web Context" as important signals.`,
+*   **If Social Media Profile/Individual:** This requires a deep study. In your summary, identify the platform (e.g., X, Facebook, Instagram), using the '{{platform}}' hint if available. Scrutinize the profile for red flags, including:
+    *   **Verification Status:** Is the account verified? Lack of verification on platforms where it's common is a negative signal.
+    *   **Follower/Following Ratio:** Look for suspicious ratios (e.g., thousands of follows with few followers).
+    *   **Content Quality:** Analyze posts for spam, repetitive content, or get-rich-quick schemes.
+    *   **Profile Details:** Assess the profile picture and bio for signs of being generic, stolen, or AI-generated.
+    *   **Web Context is KEY:** Pay close attention to web search results that mention scams, fraud, or negative reviews associated with the individual or handle.
+*   **If Link/URL:** Analyze the URL for phishing signals, malware warnings, or deceptive domain names. Cross-reference the domain with web search results for any reported issues.
+*   **If Email/Text:** Deconstruct the message to find phishing tactics, suspicious links, urgent/threatening language, and poor grammar.
+
+Your analysis must be thorough and skeptical. Prioritize user safety above all else. Information labeled "Blacklist Check Result" and "Additional Web Context" are critical signals and must be weighted heavily in your analysis.`,
 });
 
 const analyzeContentFromPromptFlow = ai.defineFlow(
